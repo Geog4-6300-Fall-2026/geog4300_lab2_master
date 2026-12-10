@@ -19,19 +19,20 @@ In the second part of the lab, you'll use temperature data from the ERA5 climate
 
 The ERA5 data we are using were obtained through the Google Earth Engine platform. More information is available at <https://github.com/communitymaplab/era5_1950-69_2014-2024>.
 
-For this lab to be marked complete, the following criteria must be met:
-
-##UPDATE FOR NEXT YEAR TO MAP LEARNING OUTCOMES
-
-* Your responses should show your ability to load and manipulate point and polygon vector data. (Tasks 1–5)
-* Your responses should show your ability to calculate and map mean centers as a summary of a point distribution. (Tasks 2–3)
-* Your responses should show your ability to calculate counts and create new variables from spatial data. (Tasks 4–6)
-* Your responses should show your understanding of the location quotient as a measure of spatial concentration, including how to choose meaningful map breaks. (Tasks 6–7)
-* Your responses should show your ability to load raster data and extract raster values at point locations. (Tasks 8–10)
-* Your responses should show your ability to manipulate data frames and calculate summary statistics. (Tasks 11–12)
-* Your responses should demonstrate your ability to describe statistical and spatial patterns in geographic data.
-
 **A note on tables:** Throughout this lab, whenever you create or modify a table, display the first several rows with `kable(head(...))` so that the output of each step is visible in your rendered document.
+
+## Lab specifications
+
+For this lab to be marked complete, your submission must meet **all** of the following specifications:
+
+1. **Renders cleanly.** The document renders to an md document without errors, with code, tables, and maps visible. Every table is shown with `kable(head(...))`.
+2. **Points and mean centers.** Tree observations are converted to an `sf` object and mapped by species. Mean centers (with count, mean longitude, and mean latitude) are calculated and mapped on top using matching colors. Your response provides a meaningful interpretation of the relative location of these mean centers.
+3. **County counts.** A spatial join assigns each observation to a county, and the county table shows counts for each species and the total.
+4. **Location quotient.** The live oak LQ is correctly calculated for every county and added to the county dataset, with the top ten displayed. The map uses deliberately chosen breaks, and you show at least one alternative. Your response explains your choice (including what an LQ of 1.0 means) and describes where live oak concentrations are high and low.
+5. **Raster temperature.** The July 2022-2024 rasters are converted to Celsius, averaged into one raster, and temperature is extracted at each tree observation.
+6. **Temperature summary and interpretation.** Mean and standard deviation of temperature are calculated by species and joined to the mean centers table. Your response compares species on both temperature and location.
+
+**Challenge:** Optional, not required for completion.
 
 Before you get started, you'll need to load the following packages: `tidyverse`, `terra`, `sf`, and `tmap`. You'll also use `knitr` for displaying tables.
 
